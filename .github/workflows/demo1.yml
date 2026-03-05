@@ -1,5 +1,20 @@
 name: Events Demo 1
-on: ...
+on:
+  pull_request:
+    types:
+      - opened
+    branches:
+      - main      # Solo branch main
+      - 'dev-*'   # Todo lo que inicia con "dev-" e.g. dev-new, dev-this-is-new
+      - 'feat/**' # Todas las subcarpetas despues de "feat/"  e.g. feat/new, feat/new/button
+  workflow_dispatch:
+  push:
+    branches:
+      - main      # Solo branch main
+      - 'dev-*'   # Todo lo que inicia con "dev-" e.g. dev-new, dev-this-is-new
+      - 'feat/**' # Todas las subcarpetas despues de "feat/"  e.g. feat/new, feat/new/button
+    paths-ignore:
+      - '.github/workflows/*'
 jobs:
   deploy:
     runs-on: ubuntu-latest
